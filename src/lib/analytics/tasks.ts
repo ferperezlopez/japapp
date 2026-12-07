@@ -8,6 +8,7 @@ import type { EventRow, TaskCounts, TaskKey, TaskRow } from "./types";
 // En el orden en que se muestran los selectores.
 export const TASK_KEYS: TaskKey[] = [
   "compra_insumos",
+  "coccion",
   "lavado_platos",
   "orden_sede",
   "reserva_cancha",
@@ -16,6 +17,7 @@ export const TASK_KEYS: TaskKey[] = [
 
 export const TASK_LABELS: Record<TaskKey, string> = {
   compra_insumos: "Compra de insumos",
+  coccion: "Cocción",
   lavado_platos: "Lavado de platos",
   orden_sede: "Orden de la sede",
   reserva_cancha: "Reserva de cancha",
@@ -25,6 +27,7 @@ export const TASK_LABELS: Record<TaskKey, string> = {
 // Rótulos cortos para los chips del selector.
 export const TASK_SHORT_LABELS: Record<TaskKey, string> = {
   compra_insumos: "Insumos",
+  coccion: "Cocina",
   lavado_platos: "Platos",
   orden_sede: "Sede",
   reserva_cancha: "Cancha",
@@ -36,6 +39,7 @@ export function emptyTaskCounts(): TaskCounts {
     total: 0,
     byType: {
       compra_insumos: 0,
+      coccion: 0,
       lavado_platos: 0,
       orden_sede: 0,
       reserva_cancha: 0,

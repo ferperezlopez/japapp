@@ -99,10 +99,11 @@ const GROUPS: { status: "yes" | "maybe" | "no"; label: string }[] = [
 // por separado como "Creado por". "Reserva de cancha" tampoco está acá:
 // es una tarea del sub-evento fútbol, se renderiza junto a él.
 const TASK_TYPES: {
-  type: "compra_insumos" | "lavado_platos" | "orden_sede";
+  type: "compra_insumos" | "coccion" | "lavado_platos" | "orden_sede";
   label: string;
 }[] = [
   { type: "compra_insumos", label: "Compra de insumos" },
+  { type: "coccion", label: "Cocción" },
   { type: "lavado_platos", label: "Lavado de platos" },
   { type: "orden_sede", label: "Orden de la sede" },
 ];

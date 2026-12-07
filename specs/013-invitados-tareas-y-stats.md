@@ -264,16 +264,17 @@ Puntos que el SQL no explica por sí solo:
 
 1. Debajo de la sección de RSVP de la juntada, un `<details>` nativo
    colapsado por defecto ("Asignación de tareas") muestra "Creado por:
-   X" (de `events.created_by`) y, para cada una de las 3 tareas de la
-   juntada (compra de insumos, lavado de platos, orden de la sede), su
+   X" (de `events.created_by`) y, para cada una de las 4 tareas de la
+   juntada (compra de insumos, cocción, lavado de platos, orden de la
+   sede), su
    editor de asignación. "Reserva de cancha" no está acá: es una tarea
    del sub-evento fútbol (solo tiene sentido si hay partido), así que
    se muestra dentro del bloque "⚽ Fútbol", pegada a su sección de
    RSVP, no adentro del `<details>` de tareas de la juntada.
-2. Para "compra de insumos", "lavado de platos" y "orden de la sede":
-   `<TaskAssigneesEditor>` — mismo patrón visual que la sección de
+2. Para "compra de insumos", "cocción", "lavado de platos" y "orden de
+   la sede": `<TaskAssigneesEditor>` — mismo patrón visual que la sección de
    Invitados (chips con `Avatar` + nombre + X para sacar, más un
-   "+ Agregar" que revela un `<select>` con los miembros confirmados que
+   "+ Agregar persona" que revela un `<select>` con los miembros confirmados que
    todavía no están asignados a esa tarea, para no poder sumar a la misma
    persona dos veces; ver el punto 9). Llama a
    `addTaskAssignee`/`removeTaskAssignee`.

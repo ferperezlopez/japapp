@@ -8,7 +8,7 @@ export type RsvpKind = "juntada" | "futbol";
 export type RsvpStatus = "yes" | "no" | "maybe";
 
 /** Las tareas de organización que existen como fila de `event_tasks`. */
-export type TaskType = "compra_insumos" | "lavado_platos" | "orden_sede" | "reserva_cancha";
+export type TaskType = "compra_insumos" | "coccion" | "lavado_platos" | "orden_sede" | "reserva_cancha";
 /** «convocatoria» no es una fila de `event_tasks`: es quien creó el evento. */
 export type TaskKey = TaskType | "convocatoria";
 

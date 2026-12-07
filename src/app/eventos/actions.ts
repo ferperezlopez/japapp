@@ -19,6 +19,7 @@ import type { Database } from "@/lib/supabase/database.types";
 
 const TASK_TYPE_LABELS: Record<string, string> = {
   compra_insumos: "Compra de insumos",
+  coccion: "Cocción",
   lavado_platos: "Lavado de platos",
   orden_sede: "Orden de la sede",
   reserva_cancha: "Reserva de cancha",
@@ -603,7 +604,7 @@ export async function removeGuestFromEvent(eventGuestId: string, eventId: string
 // litros"): texto libre por asignación, no por insumo del catálogo.
 export async function addTaskAssignee(
   eventId: string,
-  taskType: "compra_insumos" | "lavado_platos" | "orden_sede",
+  taskType: "compra_insumos" | "coccion" | "lavado_platos" | "orden_sede",
   userId: string,
   item?: { existingItemId?: string; newItemName?: string },
   quantity?: string,

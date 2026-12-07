@@ -651,6 +651,7 @@ export interface Database {
           event_id: string;
           task_type:
             | "compra_insumos"
+            | "coccion"
             | "lavado_platos"
             | "orden_sede"
             | "reserva_cancha";
@@ -665,6 +666,7 @@ export interface Database {
           event_id: string;
           task_type:
             | "compra_insumos"
+            | "coccion"
             | "lavado_platos"
             | "orden_sede"
             | "reserva_cancha";
@@ -679,6 +681,7 @@ export interface Database {
           event_id?: string;
           task_type?:
             | "compra_insumos"
+            | "coccion"
             | "lavado_platos"
             | "orden_sede"
             | "reserva_cancha";
