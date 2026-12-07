@@ -1,6 +1,6 @@
 import { capitalizeFirst } from "./insumos";
 
-export type TaskKind = "compra_insumos" | "lavado_platos" | "orden_sede" | "reserva_cancha";
+export type TaskKind = "compra_insumos" | "coccion" | "lavado_platos" | "orden_sede" | "reserva_cancha";
 
 /** Lo que se muestra cuando un insumo asignado no se encuentra en el catálogo (no debería pasar). */
 export const UNNAMED_ITEM_LABEL = "Insumo sin nombre";
@@ -50,6 +50,7 @@ export interface ShareTask {
 
 const TASK_EMOJI: Record<TaskKind, string> = {
   compra_insumos: "🛒",
+  coccion: "🍳",
   lavado_platos: "🧽",
   orden_sede: "🧹",
   reserva_cancha: "⚽",

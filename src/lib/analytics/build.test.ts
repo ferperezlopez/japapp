@@ -217,6 +217,7 @@ describe("buildAnalytics · tareas y racha", () => {
     // a: compra de insumos en e1 (dos veces, cuenta una) y e2; convocó e1 y e3
     expect(m.a.tasks.byType).toEqual({
       compra_insumos: 2,
+      coccion: 0,
       lavado_platos: 0,
       orden_sede: 0,
       reserva_cancha: 0,
@@ -238,7 +239,7 @@ describe("buildAnalytics · tareas y racha", () => {
   it("quien no hizo nada tiene todo en cero", () => {
     expect(m.d.tasks).toEqual({
       total: 0,
-      byType: { compra_insumos: 0, lavado_platos: 0, orden_sede: 0, reserva_cancha: 0, convocatoria: 0 },
+      byType: { compra_insumos: 0, coccion: 0, lavado_platos: 0, orden_sede: 0, reserva_cancha: 0, convocatoria: 0 },
     });
   });
 

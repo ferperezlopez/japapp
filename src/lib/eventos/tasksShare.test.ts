@@ -196,6 +196,23 @@ describe("buildTasksShareText", () => {
     expect(buildTasksShareText({ ...base, tasks })).toContain("⚽ *Reserva de cancha*");
   });
 
+  it("«Cocción» lista a cada persona en su renglón, como las demás tareas sin insumo", () => {
+    const text = buildTasksShareText({
+      ...base,
+      tasks: [
+        {
+          type: "coccion",
+          label: "Cocción",
+          rows: [
+            { userId: "u1", userName: "Fercho" },
+            { userId: "u3", userName: "Javi" },
+          ],
+        },
+      ],
+    });
+    expect(text).toContain(["🍳 *Cocción*", "• Fercho", "• Javi"].join("\n"));
+  });
+
   it("un insumo sin nombre y uno sin cantidad se muestran sin romper el renglón", () => {
     const text = buildTasksShareText({
       ...base,

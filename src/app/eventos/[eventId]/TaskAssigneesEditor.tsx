@@ -10,7 +10,7 @@ import { ItemPicker, NEW_ITEM_VALUE, type PickerItem } from "@/components/ItemPi
 import { capitalizeFirst, MAX_QUANTITY_LENGTH, resolveIcon } from "@/lib/eventos/insumos";
 import { groupByPerson, UNNAMED_ITEM_LABEL } from "@/lib/eventos/tasksShare";
 
-type TaskType = "compra_insumos" | "lavado_platos" | "orden_sede";
+type TaskType = "compra_insumos" | "coccion" | "lavado_platos" | "orden_sede";
 
 type Assignee = {
   id: string;
@@ -45,7 +45,7 @@ type Item = PickerItem;
 // Cada insumo puede tener una cantidad opcional ("2 kg", "3 litros"), que se carga
 // al asignarlo o se completa y corrige después tocándola (`quantityEnabled`: la
 // página lo apaga si la base todavía no tiene la columna, migración 0051).
-// "lavado_platos"/"orden_sede" (sin "items") quedan con la lista plana
+// "coccion"/"lavado_platos"/"orden_sede" (sin "items") quedan con la lista plana
 // de siempre, una fila por persona.
 export function TaskAssigneesEditor({
   eventId,
@@ -253,7 +253,7 @@ export function TaskAssigneesEditor({
             onClick={() => setAddTarget("__new__")}
             className="mt-1.5 text-xs font-medium text-foreground/50 transition-colors duration-200 hover:text-eventos"
           >
-            + Agregar
+            + Agregar persona
           </button>
         )}
       </div>

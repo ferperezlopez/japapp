@@ -31,6 +31,7 @@ export const TASK_BOARD_KEYS: TaskBoardKey[] = ["todas", ...TASK_KEYS];
 export const TASK_BOARD_LABELS: Record<TaskBoardKey, string> = {
   todas: "Todas",
   compra_insumos: TASK_SHORT_LABELS.compra_insumos,
+  coccion: TASK_SHORT_LABELS.coccion,
   lavado_platos: TASK_SHORT_LABELS.lavado_platos,
   orden_sede: TASK_SHORT_LABELS.orden_sede,
   reserva_cancha: TASK_SHORT_LABELS.reserva_cancha,

@@ -722,7 +722,7 @@ describe("addTaskAssignee", () => {
     expect(insertedTask()).toMatchObject({ quantity: "x".repeat(40) });
   });
 
-  it.each(["lavado_platos", "orden_sede"] as const)(
+  it.each(["coccion", "lavado_platos", "orden_sede"] as const)(
     "en %s no hay cantidad: se ignora aunque llegue",
     async (taskType) => {
       tasksDb();
