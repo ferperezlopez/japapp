@@ -27,6 +27,9 @@ compartidos estilo Splitwise/Tricount.
   miembros, gastos (con quién pagó y entre quiénes se divide) y calcula
   balances + sugerencias de transferencias para saldar cuentas con el
   mínimo de pagos posible. Ver [`specs/002-gastos.md`](specs/002-gastos.md).
+- **Votaciones** (`/votaciones`): premios del grupo (JAPAWards) con voto
+  secreto; un admin edita las categorías y ve los resultados. Ver
+  [`specs/026-votaciones.md`](specs/026-votaciones.md).
 
 Todas las secciones requieren estar logueado con Google.
 

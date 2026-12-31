@@ -77,6 +77,18 @@ const ITEMS = [
     ),
   },
   {
+    href: "/votaciones",
+    label: "Votaciones",
+    colorClasses: "bg-amber-soft text-amber-ink",
+    icon: (
+      <>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0V4Z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 5.5H4.25v1.75A3.25 3.25 0 0 0 7.5 10.5M16.5 5.5h3.25v1.75a3.25 3.25 0 0 1-3.25 3.25" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 14v3.5M8.5 20.5h7M9.75 20.5c0-1.75 1-3 2.25-3s2.25 1.25 2.25 3" />
+      </>
+    ),
+  },
+  {
     href: "/analytics",
     label: "Analytics",
     colorClasses: "bg-brand-soft text-brand",
