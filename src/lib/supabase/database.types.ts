@@ -27,6 +27,19 @@ export interface Database {
           achieved_at: string;
         }[];
       };
+      // Migración 0053: las tres devuelven 0 filas a quien no es admin.
+      poll_results: {
+        Args: { p_poll: string };
+        Returns: { category_id: string; nominee_id: string; votes: number }[];
+      };
+      poll_comments: {
+        Args: { p_poll: string };
+        Returns: { category_id: string; nominee_id: string; comment: string }[];
+      };
+      poll_participation: {
+        Args: { p_poll: string };
+        Returns: { voter_id: string; votes: number }[];
+      };
       find_similar_profile_names: {
         Args: { candidate_name: string };
         Returns: { name: string }[];
@@ -1148,6 +1161,128 @@ export interface Database {
           {
             foreignKeyName: "arcade_scores_user_id_fkey";
             columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      polls: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          status: "draft" | "open" | "closed";
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          status?: "draft" | "open" | "closed";
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          status?: "draft" | "open" | "closed";
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "polls_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      poll_categories: {
+        Row: {
+          id: string;
+          poll_id: string;
+          emoji: string | null;
+          name: string;
+          description: string | null;
+          comment_label: string | null;
+          position: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          poll_id: string;
+          emoji?: string | null;
+          name: string;
+          description?: string | null;
+          comment_label?: string | null;
+          position?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          poll_id?: string;
+          emoji?: string | null;
+          name?: string;
+          description?: string | null;
+          comment_label?: string | null;
+          position?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "poll_categories_poll_id_fkey";
+            columns: ["poll_id"];
+            isOneToOne: false;
+            referencedRelation: "polls";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      poll_votes: {
+        Row: {
+          category_id: string;
+          voter_id: string;
+          nominee_id: string;
+          comment: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          category_id: string;
+          voter_id: string;
+          nominee_id: string;
+          comment?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          category_id?: string;
+          voter_id?: string;
+          nominee_id?: string;
+          comment?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "poll_votes_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "poll_categories";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "poll_votes_voter_id_fkey";
+            columns: ["voter_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "poll_votes_nominee_id_fkey";
+            columns: ["nominee_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
