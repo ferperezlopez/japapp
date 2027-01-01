@@ -84,7 +84,6 @@ export async function GET(request: Request) {
     if (debtorIds.length === 0) continue;
 
     await sendPushToUsers(
-      supabase,
       debtorIds,
       {
         title: "💸 No te hagas el distraído…",

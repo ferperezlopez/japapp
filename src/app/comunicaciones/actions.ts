@@ -3,11 +3,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { sendPushToUsers } from "@/lib/push/send";
 
-// Mismo patrón que updateInsumoItemIcon (eventos/actions.ts): la policy
-// RLS de get_push_subscriptions_for_users ya exige estar autenticado,
-// pero el admin-check real acá es de aplicación (no hay una tabla propia
-// que proteger con RLS por fila) — se revalida por las dudas para un
-// mensaje claro en vez de simplemente no enviar nada.
+// El chequeo de admin de acá es el que vale: sendPushToUsers escribe y lee con
+// service role (ver src/lib/push/send.ts), así que no hay RLS detrás.
 export async function sendAdminPush(formData: FormData) {
   const supabase = await createClient();
   const {
@@ -41,7 +38,6 @@ export async function sendAdminPush(formData: FormData) {
   }
 
   const { subscriptionCount } = await sendPushToUsers(
-    supabase,
     targetIds,
     {
       title: `📣 ${title}`,
