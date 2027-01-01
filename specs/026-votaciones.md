@@ -26,6 +26,8 @@ La sección sirve para armar otras.
 - **Premiación:** una medalla por categoría, tapada hasta que se la toca, con la foto y el nombre del
   ganador. El admin la ve antes en vista previa, elige qué excusa va en la medalla y publica los
   ganadores (o los vuelve a ocultar).
+- **Compartir por WhatsApp** la votación abierta (invita a votar) o los ganadores publicados (sin
+  adelantar quién ganó), desde la votación, la premiación y el admin.
 
 ### No incluye (por ahora)
 
@@ -85,3 +87,4 @@ La sección sirve para armar otras.
 
 - 2026-12-30: creada.
 - 2027-01-01: premiación (migración `0056`).
+- 2027-01-01: botón para compartir por WhatsApp.

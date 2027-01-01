@@ -5,6 +5,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Card } from "@/components/ui/Card";
 import { rankCategory } from "@/lib/votaciones/tally";
 import { PollForm } from "../../PollForm";
+import { PollShareButton } from "../../PollShareButton";
 import { StatusBadge } from "../../StatusBadge";
 import { CategoriesEditor } from "./CategoriesEditor";
 import { EngravingPicker } from "./EngravingPicker";
@@ -96,6 +97,8 @@ export default async function VotacionAdminPage({
         status={poll.status}
         votes={rankings.reduce((sum, r) => sum + r.votes, 0)}
       />
+
+      <PollShareButton poll={poll} />
 
       <section className="mt-8">
         <h2 className="font-heading text-xl font-semibold text-foreground">Categorías</h2>

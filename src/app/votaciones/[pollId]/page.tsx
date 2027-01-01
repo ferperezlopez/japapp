@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getImpersonationTarget } from "@/lib/supabase/actingUser";
+import { PollShareButton } from "../PollShareButton";
 import { StatusBadge } from "../StatusBadge";
 import { VoteCard } from "./VoteCard";
 
@@ -91,6 +92,7 @@ export default async function VotacionPage({
           Administrar y ver resultados
         </Link>
       )}
+      <PollShareButton poll={poll} />
       {impersonated && poll.status === "open" && (
         <p className="mt-3 rounded-lg bg-amber-soft px-3 py-2 text-sm text-amber-ink">
           Estás actuando como {impersonated.name ?? impersonated.email}, pero acá se guarda tu

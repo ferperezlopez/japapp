@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { PollShareButton } from "../../PollShareButton";
 import { AwardsCeremony } from "./AwardsCeremony";
 
 export default async function PremiacionPage({
@@ -82,6 +83,7 @@ export default async function PremiacionPage({
           Vista previa: el grupo todavía no ve los ganadores.
         </p>
       )}
+      <PollShareButton poll={poll} />
       {winnersResult.error ? (
         <p role="alert" className="mt-4 text-sm text-red-600 dark:text-red-400">
           No se pudieron cargar los ganadores. Recargá la página.
