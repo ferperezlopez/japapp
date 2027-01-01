@@ -56,6 +56,14 @@ export default async function VotacionesPage() {
                     : `Votaste ${done} de ${own.length}`}
                 </p>
               </Link>
+              {poll.status === "awarded" && (
+                <Link
+                  href={`/votaciones/${poll.id}/premiacion`}
+                  className="mr-2 mt-3 inline-block rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-brand-hover"
+                >
+                  🏆 Ver ganadores
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   href={`/votaciones/${poll.id}/admin`}
