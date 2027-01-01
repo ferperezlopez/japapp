@@ -7,6 +7,7 @@ import { rankCategory } from "@/lib/votaciones/tally";
 import { PollForm } from "../../PollForm";
 import { StatusBadge } from "../../StatusBadge";
 import { CategoriesEditor } from "./CategoriesEditor";
+import { EngravingPicker } from "./EngravingPicker";
 import { PollStatusControls } from "./PollStatusControls";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -43,6 +44,7 @@ export default async function VotacionAdminPage({
     { data: results, error: resultsError },
     { data: comments, error: commentsError },
     { data: participation, error: participationError },
+    { data: engravings, error: engravingsError },
   ] = await Promise.all([
     supabase.from("polls").select("id, title, description, status").eq("id", pollId).maybeSingle(),
     supabase
@@ -55,10 +57,14 @@ export default async function VotacionAdminPage({
     supabase.rpc("poll_results", { p_poll: pollId }),
     supabase.rpc("poll_comments", { p_poll: pollId }),
     supabase.rpc("poll_participation", { p_poll: pollId }),
+    supabase
+      .from("poll_engravings")
+      .select("category_id, nominee_id, comment, poll_categories!inner(poll_id)")
+      .eq("poll_categories.poll_id", pollId),
   ]);
   if (!poll) notFound();
 
-  const loadFailed = resultsError || commentsError || participationError;
+  const loadFailed = resultsError || commentsError || participationError || engravingsError;
   const memberById = new Map((members ?? []).map((m) => [m.id, m]));
   const nameOf = (id: string) => {
     const member = memberById.get(id);
@@ -174,11 +180,26 @@ export default async function VotacionAdminPage({
                                 style={{ width: `${(r.votes / votes) * 100}%` }}
                               />
                             </div>
-                            {r.comments.map((comment, index) => (
-                              <p key={index} className="mt-1 text-sm text-foreground/70">
-                                «{comment}»
-                              </p>
-                            ))}
+                            {r.position === 1 && r.comments.length > 0 ? (
+                              <EngravingPicker
+                                categoryId={category.id}
+                                nomineeId={r.nomineeId}
+                                comments={[...new Set(r.comments)]}
+                                current={
+                                  (engravings ?? []).find(
+                                    (e) =>
+                                      e.category_id === category.id &&
+                                      e.nominee_id === r.nomineeId,
+                                  )?.comment ?? null
+                                }
+                              />
+                            ) : (
+                              r.comments.map((comment, index) => (
+                                <p key={index} className="mt-1 text-sm text-foreground/70">
+                                  «{comment}»
+                                </p>
+                              ))
+                            )}
                           </div>
                         </li>
                       ))}

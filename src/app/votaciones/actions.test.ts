@@ -72,4 +72,10 @@ describe("setPollStatus", () => {
       error: "No tenés permisos de administrador.",
     });
   });
+
+  it("publica los ganadores solo desde una votación cerrada", async () => {
+    const calls = respond({ data: { is_admin: true, length: 1 }, error: null });
+    expect(await setPollStatus("p", "awarded")).toEqual({ ok: true });
+    expect(calls).toContainEqual(["eq", "status", "closed"]);
+  });
 });

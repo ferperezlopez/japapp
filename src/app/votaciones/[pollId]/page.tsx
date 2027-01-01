@@ -71,9 +71,18 @@ export default async function VotacionPage({
           "Tu voto es secreto y lo podés cambiar mientras la votación esté abierta."}
         {poll.status === "closed" &&
           "La votación cerró. Los ganadores se anuncian en la premiación."}
+        {poll.status === "awarded" && "La votación terminó. Acá abajo está lo que votaste."}
         {poll.status === "draft" &&
           "Vista previa: solo la ve un admin y todavía no se puede votar."}
       </p>
+      {poll.status === "awarded" && (
+        <Link
+          href={`/votaciones/${poll.id}/premiacion`}
+          className="mr-2 mt-3 inline-block rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-brand-hover"
+        >
+          🏆 Ver ganadores
+        </Link>
+      )}
       {me?.is_admin && (
         <Link
           href={`/votaciones/${poll.id}/admin`}
