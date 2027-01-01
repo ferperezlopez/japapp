@@ -36,6 +36,11 @@ export interface Database {
         Args: { p_poll: string };
         Returns: { category_id: string; nominee_id: string; comment: string }[];
       };
+      // Migración 0056: al grupo le responde solo con los ganadores publicados.
+      poll_winners: {
+        Args: { p_poll: string };
+        Returns: { category_id: string; nominee_id: string; engraving: string | null }[];
+      };
       poll_participation: {
         Args: { p_poll: string };
         Returns: { voter_id: string; votes: number }[];
@@ -1172,7 +1177,7 @@ export interface Database {
           id: string;
           title: string;
           description: string | null;
-          status: "draft" | "open" | "closed";
+          status: "draft" | "open" | "closed" | "awarded";
           created_by: string | null;
           created_at: string;
         };
@@ -1180,7 +1185,7 @@ export interface Database {
           id?: string;
           title: string;
           description?: string | null;
-          status?: "draft" | "open" | "closed";
+          status?: "draft" | "open" | "closed" | "awarded";
           created_by?: string | null;
           created_at?: string;
         };
@@ -1188,7 +1193,7 @@ export interface Database {
           id?: string;
           title?: string;
           description?: string | null;
-          status?: "draft" | "open" | "closed";
+          status?: "draft" | "open" | "closed" | "awarded";
           created_by?: string | null;
           created_at?: string;
         };
@@ -1282,6 +1287,39 @@ export interface Database {
           },
           {
             foreignKeyName: "poll_votes_nominee_id_fkey";
+            columns: ["nominee_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      poll_engravings: {
+        Row: {
+          category_id: string;
+          nominee_id: string;
+          comment: string;
+        };
+        Insert: {
+          category_id: string;
+          nominee_id: string;
+          comment: string;
+        };
+        Update: {
+          category_id?: string;
+          nominee_id?: string;
+          comment?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "poll_engravings_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "poll_categories";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "poll_engravings_nominee_id_fkey";
             columns: ["nominee_id"];
             isOneToOne: false;
             referencedRelation: "profiles";

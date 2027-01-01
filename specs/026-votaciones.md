@@ -1,10 +1,11 @@
 # 026 - Votaciones (JAPAWards 2026)
 
-- **Estado:** In Progress
-- **Rutas:** `/votaciones`, `/votaciones/[pollId]`, `/votaciones/[pollId]/admin`
-- **Migraciones relacionadas:** `supabase/migrations/0053_polls.sql`
-  (verificación: `supabase/verify/0053_polls.sql`)
-- **Última actualización:** 2026-12-30
+- **Estado:** Implemented (la premiación, al publicarse la `0056`)
+- **Rutas:** `/votaciones`, `/votaciones/[pollId]`, `/votaciones/[pollId]/admin`,
+  `/votaciones/[pollId]/premiacion`
+- **Migraciones relacionadas:** `supabase/migrations/0053_polls.sql`,
+  `supabase/migrations/0056_poll_awards.sql` (verificación: los mismos nombres en `supabase/verify/`)
+- **Última actualización:** 2027-01-01
 
 ## 1. Resumen
 
@@ -22,11 +23,13 @@ La sección sirve para armar otras.
 - Categorías que además piden un texto («Excusa del Año» pregunta «¿Cuál fue la excusa?»).
 - Admin de cada votación: crearla, editarla, abrirla, cerrarla, reabrirla y borrarla; agregar,
   editar, ordenar y borrar categorías; ver los totales, los textos y quiénes votaron.
+- **Premiación:** una medalla por categoría, tapada hasta que se la toca, con la foto y el nombre del
+  ganador. El admin la ve antes en vista previa, elige qué excusa va en la medalla y publica los
+  ganadores (o los vuelve a ocultar).
 
 ### No incluye (por ahora)
 
-- Mostrar los ganadores al grupo dentro de la app (la premiación).
-- Aviso automático al abrir una votación: se manda desde `/comunicaciones`.
+- Aviso automático al abrir una votación o publicar los ganadores: se manda desde `/comunicaciones`.
 - Opciones que no sean miembros, elegir a más de una persona y fecha de cierre automática.
 
 ## 3. Modelo de datos
@@ -37,7 +40,12 @@ La sección sirve para armar otras.
   también. Los totales salen de `poll_results`, `poll_comments` y `poll_participation`, que validan
   `is_admin` y nunca dicen a quién votó cada persona. Quien tiene acceso directo a la base
   (Supabase) sí podría verlo.
-- **Estados:** `draft` (solo la ve un admin, no se vota), `open`, `closed` (cada uno ve lo que votó).
+- **Estados:** `draft` (solo la ve un admin, no se vota), `open`, `closed` (cada uno ve lo que votó),
+  `awarded` (ganadores publicados). Se premia solo desde `closed`, y de `awarded` se vuelve a `closed`.
+- **Ganadores:** se calculan al leerlos con `poll_winners`, que no devuelve cantidades de votos. Con
+  empate, ganan todos los empatados.
+- **`poll_engravings`** está aparte de las categorías porque esas las lee todo el grupo: el texto
+  elegido se filtraría antes de la premiación. Es por persona, para que no quede en la medalla de otra.
 - `comment_label` es a la vez la pregunta y el interruptor: sin él, la categoría no pide texto.
 - La migración carga JAPAWards 2026 en borrador.
 
@@ -55,6 +63,8 @@ La sección sirve para armar otras.
 - [x] Nadie, tampoco un admin, puede leer por la API a quién votó otra persona.
 - [x] Un miembro no ve totales, textos ajenos ni quiénes votaron.
 - [x] Las categorías se pueden agregar, editar, ordenar y borrar; borrar avisa si se pierden votos.
+- [x] Antes de publicarlos, solo un admin puede ver los ganadores; después, todo el grupo, sin totales.
+- [x] Un empate muestra a todos los que empataron.
 
 ## 6. Decisiones y tradeoffs
 
@@ -64,11 +74,14 @@ La sección sirve para armar otras.
 | Se puede votar a uno mismo | Excluirse de la lista | El pedido fue «cualquier miembro». |
 | El admin ve quiénes votaron | Solo la cantidad | Sirve para insistirle a quien falta, sin decir a quién votó. |
 | No se vota «actuando como» | Permitirlo como en el RSVP | Rompe el secreto del voto. |
+| Las medallas arrancan tapadas | Mostrar la lista de ganadores | Sirve para anunciarlas de a una en la juntada. |
+| El admin elige la excusa | Mostrarlas todas | Va una sola en la medalla, y las demás pueden no ser para publicar. |
 
 ## 7. Futuro / fuera de alcance
 
-- La premiación: publicar los ganadores en la app, con sus medallas.
+- Compartir las medallas como imagen y mostrarlas en el perfil de cada uno.
 
 ## 8. Changelog
 
 - 2026-12-30: creada.
+- 2027-01-01: premiación (migración `0056`).

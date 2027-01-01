@@ -1,18 +1,21 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { withMinDuration } from "@/lib/withMinDuration";
 import { deletePoll, setPollStatus } from "../../actions";
 import { ConfirmButton } from "./ConfirmButton";
 
-type Status = "draft" | "open" | "closed";
+type Status = "draft" | "open" | "closed" | "awarded";
 
 const HELP: Record<Status, string> = {
   draft: "En borrador solo la ves vos. Al abrirla, la ve y la vota todo el grupo.",
   open: "Está abierta: todo el grupo puede votar y cambiar su voto.",
-  closed: "Está cerrada: nadie puede votar ni cambiar su voto.",
+  closed:
+    "Está cerrada: nadie puede votar. Mirá la premiación vos primero y, cuando quieras, publicá los ganadores.",
+  awarded: "Los ganadores están publicados: los ve todo el grupo.",
 };
 
 export function PollStatusControls({
@@ -28,7 +31,7 @@ export function PollStatusControls({
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
-  function change(next: Status) {
+  function change(next: "open" | "closed" | "awarded") {
     setError(null);
     startTransition(async () => {
       const res = await withMinDuration(setPollStatus(pollId, next));
@@ -40,16 +43,50 @@ export function PollStatusControls({
     <div className="mt-3">
       <p className="text-sm text-foreground/60">{HELP[status]}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {status === "open" ? (
+        {status === "draft" && (
+          <Button type="button" loading={pending} onClick={() => change("open")}>
+            Abrir votación
+          </Button>
+        )}
+        {status === "open" && (
           <Button type="button" loading={pending} onClick={() => change("closed")}>
             Cerrar votación
           </Button>
-        ) : (
-          <Button type="button" loading={pending} onClick={() => change("open")}>
-            {status === "draft" ? "Abrir votación" : "Reabrir votación"}
+        )}
+        {status === "closed" && votes > 0 && (
+          <Button type="button" loading={pending} onClick={() => change("awarded")}>
+            Publicar ganadores
           </Button>
         )}
-        {status !== "open" && (
+        {(status === "awarded" || (status === "closed" && votes > 0)) && (
+          <Link
+            href={`/votaciones/${pollId}/premiacion`}
+            className="inline-flex items-center rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-foreground/70 transition duration-200 hover:bg-surface"
+          >
+            {status === "awarded" ? "Ver la premiación" : "Vista previa"}
+          </Link>
+        )}
+        {status === "closed" && (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={pending}
+            onClick={() => change("open")}
+          >
+            Reabrir votación
+          </Button>
+        )}
+        {status === "awarded" && (
+          <Button
+            type="button"
+            variant="secondary"
+            loading={pending}
+            onClick={() => change("closed")}
+          >
+            Ocultar ganadores
+          </Button>
+        )}
+        {(status === "draft" || status === "closed") && (
           <ConfirmButton
             label="Borrar votación"
             warning={

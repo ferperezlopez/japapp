@@ -112,11 +112,11 @@ export async function savePoll(pollId: string | null, formData: FormData): Promi
 
 export async function setPollStatus(
   pollId: string,
-  status: "draft" | "open" | "closed",
+  status: "open" | "closed" | "awarded",
 ): Promise<Result> {
   const auth = await requireAdmin();
   if ("error" in auth) return { error: auth.error as string };
-  if (!["draft", "open", "closed"].includes(status)) return { error: "Estado inválido." };
+  if (!["open", "closed", "awarded"].includes(status)) return { error: "Estado inválido." };
 
   if (status === "open") {
     const { count } = await auth.supabase
@@ -126,11 +126,12 @@ export async function setPollStatus(
     if (!count) return { error: "Agregá al menos una categoría antes de abrirla." };
   }
 
-  const { data, error } = await auth.supabase
-    .from("polls")
-    .update({ status })
-    .eq("id", pollId)
-    .select("id");
+  let query = auth.supabase.from("polls").update({ status }).eq("id", pollId);
+  // Solo se premia una votación cerrada: con votos entrando, los ganadores cambiarían a la vista
+  // de todos. Y desde «Premiada» se vuelve a «Cerrada» antes de reabrir.
+  if (status === "awarded") query = query.eq("status", "closed");
+  if (status === "open") query = query.neq("status", "awarded");
+  const { data, error } = await query.select("id");
   if (error || !data?.length) return { error: "No se pudo cambiar el estado." };
   refreshPolls();
   return { ok: true };
@@ -222,5 +223,31 @@ export async function reorderCategories(pollId: string, orderedIds: string[]): P
   );
   refreshPolls();
   if (results.some((r) => r.error)) return { error: "No se pudo cambiar el orden." };
+  return { ok: true };
+}
+
+/** Elige el texto (la excusa) que va en la medalla de esa persona; con null, la deja sin texto. */
+export async function setEngraving(
+  categoryId: string,
+  nomineeId: string,
+  comment: string | null,
+): Promise<Result> {
+  const auth = await requireAdmin();
+  if ("error" in auth) return { error: auth.error as string };
+
+  const { error } = comment
+    ? await auth.supabase
+        .from("poll_engravings")
+        .upsert(
+          { category_id: categoryId, nominee_id: nomineeId, comment },
+          { onConflict: "category_id,nominee_id" },
+        )
+    : await auth.supabase
+        .from("poll_engravings")
+        .delete()
+        .eq("category_id", categoryId)
+        .eq("nominee_id", nomineeId);
+  refreshPolls();
+  if (error) return { error: "No se pudo guardar el texto de la medalla." };
   return { ok: true };
 }
