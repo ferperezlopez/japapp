@@ -121,7 +121,6 @@ export async function maybeNotifyQuorum(
 
     const { title, body } = COPY[kind];
     await sendPushToUsers(
-      supabase,
       targetIds,
       {
         title,

@@ -112,7 +112,7 @@ async function run() {
 
 // El orden de los avisados no es parte del contrato: se compara ordenado.
 const recipientsOf = (call: number): string[] =>
-  [...(mocks.sendPushToUsers.mock.calls[call]?.[1] ?? [])].sort();
+  [...(mocks.sendPushToUsers.mock.calls[call]?.[0] ?? [])].sort();
 const insertedPairs = (inserts: Insert[]): string[] =>
   inserts
     .flatMap((i) => i.rows as { event_id: string; user_id: string }[])
@@ -247,7 +247,6 @@ describe("GET /api/cron/balance-reminders", () => {
       await run();
 
       expect(mocks.sendPushToUsers).toHaveBeenCalledWith(
-        expect.anything(),
         expect.arrayContaining(["ari", "nico", "tato"]),
         {
           title: "💸 No te hagas el distraído…",
@@ -292,7 +291,7 @@ describe("GET /api/cron/balance-reminders", () => {
 
       expect(mocks.sendPushToUsers).toHaveBeenCalledTimes(1);
       expect(recipientsOf(0)).toEqual(["y"]);
-      expect(mocks.sendPushToUsers.mock.calls[0][2]).toMatchObject({ url: "/gastos/g2" });
+      expect(mocks.sendPushToUsers.mock.calls[0][1]).toMatchObject({ url: "/gastos/g2" });
       expect(body).toEqual({ ok: true, eventsChecked: 2, eventsSkipped: 1, remindersSent: 1 });
     });
   });

@@ -1,6 +1,5 @@
 import webpush from "web-push";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/lib/supabase/database.types";
+import { createServiceRoleClient } from "@/lib/supabase/serviceRole";
 
 const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
@@ -41,18 +40,28 @@ export type NotificationMeta = { kind: NotificationKind; sentBy?: string };
 // usuario haya tocado "desactivar" — así que la acción que dispara esto
 // (crear un evento, etc.) no debe fallar por un push roto. Si el push
 // service devuelve 404/410 (suscripción inválida), se borra esa fila vía
-// `prune_push_subscription` (security definer: puede no ser la suscripción
-// de quien dispara el envío). Devuelve cuántas suscripciones se
+// `prune_push_subscription`. Devuelve cuántas suscripciones se
 // encontraron (no cuántas efectivamente llegaron, eso no se puede saber
 // desde el servidor) — usado por la sección de Comunicaciones para dar
 // una idea de a cuánta gente le llegó el aviso.
+//
+// El registro y las suscripciones se tocan con service role: desde la 0055
+// ningún usuario puede leer suscripciones ajenas ni crear avisos por su cuenta
+// contra la API. Por eso quien llama tiene que haber autenticado y validado la
+// acción ANTES (ver los usos permitidos en serviceRole.ts).
 export async function sendPushToUsers(
-  supabase: SupabaseClient<Database>,
   userIds: string[],
   payload: PushPayload,
   meta: NotificationMeta,
 ): Promise<{ subscriptionCount: number }> {
   if (userIds.length === 0) return { subscriptionCount: 0 };
+  // Sin la clave (un entorno de prueba, por ejemplo) no se avisa, pero la
+  // acción que disparó el aviso tiene que terminar bien igual.
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.error("push: falta SUPABASE_SERVICE_ROLE_KEY, no se envía el aviso");
+    return { subscriptionCount: 0 };
+  }
+  const supabase = createServiceRoleClient();
 
   // Sin link propio (hoy solo puede pasar en una comunicación manual sin
   // URL cargada — puramente informativa), el destino por default es la
@@ -61,14 +70,6 @@ export async function sendPushToUsers(
   const url = payload.url || "/notificaciones";
   const normalizedPayload = { ...payload, url };
 
-  // Id generado acá (no vía `.select().single()` sobre el insert): un
-  // INSERT ... RETURNING queda sujeto a la policy de SELECT de la
-  // tabla, no solo a la de INSERT — para alguien no-admin, una fila
-  // recién creada no matchea esa policy todavía (get_push_subscriber_ids
-  // aparte, `notification_recipients` para esa fila ni existe hasta el
-  // segundo insert de abajo), así que Postgres la rechazaba con "new row
-  // violates row-level security policy" aunque el INSERT en sí esté
-  // permitido para cualquier logueado.
   const sendId = crypto.randomUUID();
   const { error: sendError } = await supabase.from("notification_sends").insert({
     id: sendId,

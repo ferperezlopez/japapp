@@ -44,7 +44,6 @@ async function notifyTaskAssigned(
   const taskLabel = TASK_TYPE_LABELS[taskType] ?? taskType;
 
   await sendPushToUsers(
-    supabase,
     [assignedTo],
     {
       title: "📋 Te tocó laburar",
@@ -169,7 +168,6 @@ export async function createEvent(formData: FormData) {
       .maybeSingle();
     const creatorName = creatorProfile?.name ?? creatorProfile?.email ?? "Alguien";
     await sendPushToUsers(
-      supabase,
       otherProfiles.map((p) => p.id),
       {
         title: "🍻 ¡Hay nueva JAPA!",
@@ -934,7 +932,6 @@ export async function saveFutbolTeams(
       .maybeSingle();
     const eventName = event?.name ?? "el evento";
     await sendPushToUsers(
-      supabase,
       assignedUserIds,
       isFirstSave
         ? {

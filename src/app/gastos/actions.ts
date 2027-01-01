@@ -201,7 +201,6 @@ export async function addExpense(groupId: string, formData: FormData) {
       .maybeSingle();
     const loaderName = loaderProfile?.name ?? loaderProfile?.email ?? "Alguien";
     await sendPushToUsers(
-      supabase,
       notifyIds,
       {
         title: "💸 Se cargó un nuevo gasto",

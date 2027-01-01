@@ -738,7 +738,7 @@ describe("addTaskAssignee", () => {
     tasksDb();
     await addTaskAssignee(EVENT_ID, "compra_insumos", "user-2", { existingItemId: "item-7" }, "2 kg");
     expect(sendPushToUsers).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(sendPushToUsers).mock.calls[0][1]).toEqual(["user-2"]);
+    expect(vi.mocked(sendPushToUsers).mock.calls[0][0]).toEqual(["user-2"]);
 
     vi.mocked(sendPushToUsers).mockClear();
     await addTaskAssignee(EVENT_ID, "compra_insumos", "user-1", { existingItemId: "item-7" }, "2 kg");
